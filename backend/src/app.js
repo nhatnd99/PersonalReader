@@ -21,6 +21,10 @@ import { highlightsRouter, bookmarksRouter, notesRouter } from './modules/annota
 
 const app = express()
 
+// Trust the first reverse-proxy hop (e.g. Vercel edge) so express-rate-limit
+// and req.ip read X-Forwarded-For accurately without permissive trust-all.
+app.set('trust proxy', 1)
+
 // ─── Security headers ──────────────────────────────────────────────────────
 app.use(
   helmet({
