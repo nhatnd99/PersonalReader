@@ -100,12 +100,17 @@ export function createAnchorFromSelection(proseEl) {
   )
 
   const rect = range.getBoundingClientRect()
+  const clientRects = range.getClientRects ? Array.from(range.getClientRects()) : []
+  const firstRect = clientRects[0] || rect
+  const lastRect = clientRects[clientRects.length - 1] || rect
   const selectionKey = `${contentSequence}:${startBlockId}:${startOffset}:${endBlockId}:${endOffset}:${selectedText}`
 
   return {
     selectionKey,
     selectedText,
     rect,
+    firstRect,
+    lastRect,
     anchorData: {
       contentSequence,
       startBlockId,
