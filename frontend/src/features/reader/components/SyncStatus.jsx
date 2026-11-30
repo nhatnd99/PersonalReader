@@ -1,21 +1,33 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 
-const STATUS_META = {
-  synced: { label: 'Synced', dot: '#22c55e' },
-  syncing: { label: 'Syncing…', dot: '#3b82f6' },
-  offline: { label: 'Offline', dot: '#f59e0b' },
-  error: { label: 'Sync failed', dot: '#ef4444' },
+const STATUS_DOT = {
+  synced: '#22c55e',
+  syncing: '#3b82f6',
+  offline: '#f59e0b',
+  error: '#ef4444',
 }
 
 export default function SyncStatus({ status = 'synced', provider = 'polling', onRetry }) {
-  const meta = STATUS_META[status] || STATUS_META.synced
+  const { t } = useTranslation('common')
+
+  const labelMap = {
+    synced: t('status.synced'),
+    syncing: t('status.syncing'),
+    offline: t('status.offline'),
+    error: t('status.syncError'),
+  }
+
+  const label = labelMap[status] || labelMap.synced
+  const dot = STATUS_DOT[status] || STATUS_DOT.synced
 
   return (
     <button
       type="button"
       className="rf-reader-btn"
       onClick={onRetry}
-      title={`Sync status: ${meta.label} (${provider === 'ably' ? 'Real-time push' : 'Polling fallback'})`}
+      aria-label={label}
+      title={`${label} (${provider === 'ably' ? 'Real-time' : 'Polling'})`}
       style={{ fontSize: '0.76rem' }}
     >
       <span
@@ -23,11 +35,12 @@ export default function SyncStatus({ status = 'synced', provider = 'polling', on
           width: '8px',
           height: '8px',
           borderRadius: '50%',
-          backgroundColor: meta.dot,
+          backgroundColor: dot,
           display: 'inline-block',
+          flexShrink: 0,
         }}
       />
-      <span className="rf-sync-label">{meta.label}</span>
+      <span className="rf-sync-label">{label}</span>
     </button>
   )
 }
