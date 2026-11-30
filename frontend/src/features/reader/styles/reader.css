@@ -182,6 +182,8 @@
   overflow-x: hidden;
   padding: 1.5rem 1rem 4rem;
   scroll-behavior: smooth;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
 .rf-reader-prose {
@@ -192,6 +194,14 @@
   font-family: var(--reader-font-family, Georgia, Cambria, 'Times New Roman', serif);
   word-wrap: break-word;
   overflow-wrap: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.rf-reader-prose * {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .rf-reader-prose h1 {
@@ -337,6 +347,31 @@
   gap: 0.35rem;
   flex-wrap: wrap;
   max-width: calc(100vw - 1rem);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rf-selection-toolbar--mobile {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100vw - 1rem);
+  max-width: 440px;
+  justify-content: center;
+  padding: 0.5rem 0.65rem;
+  gap: 0.45rem;
+  border-radius: 14px;
+}
+
+.rf-selection-toolbar--mobile .rf-hl-dot {
+  width: 24px;
+  height: 24px;
+}
+
+.rf-selection-toolbar--mobile .rf-toolbar-action {
+  min-height: 36px;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.82rem;
 }
 
 .rf-hl-dot {

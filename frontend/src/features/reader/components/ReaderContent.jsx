@@ -17,6 +17,12 @@ export default function ReaderContent({
   onClickHighlight,
 }) {
   const proseRef = useRef(null)
+  const onSelectionChangeRef = useRef(onSelectionChange)
+  onSelectionChangeRef.current = onSelectionChange
+
+  const lastSelectionKeyRef = useRef(null)
+  const isPointerDownRef = useRef(false)
+  const selectionTimerRef = useRef(null)
 
   const annotatedChunks = useMemo(() => {
     return contents.map((chunk) => ({
@@ -30,38 +36,68 @@ export default function ReaderContent({
     applyHighlightsToContainer(proseRef.current, highlights)
   }, [annotatedChunks, highlights])
 
-  // Handle mouse & touch text selection
+  // Cross-device native text selection via selectionchange + pointer lifecycle
   useEffect(() => {
     const proseEl = proseRef.current
-    if (!proseEl || !onSelectionChange) return
+    if (!proseEl) return
 
-    const handleSelectEnd = () => {
-      // Slight delay so mobile selection handles settle
-      setTimeout(() => {
-        const anchor = createAnchorFromSelection(proseEl)
-        onSelectionChange(anchor)
-      }, 20)
-    }
+    const evaluateSelection = () => {
+      const cb = onSelectionChangeRef.current
+      if (!cb) return
+      const anchor = createAnchorFromSelection(proseEl)
+      const nextKey = anchor ? anchor.selectionKey : null
 
-    const handleMouseDown = (e) => {
-      if (e.target.closest && e.target.closest('mark[data-highlight-id]')) {
+      if (nextKey === lastSelectionKeyRef.current) {
         return
       }
-      onSelectionChange(null)
+      lastSelectionKeyRef.current = nextKey
+      cb(anchor)
     }
 
-    proseEl.addEventListener('mouseup', handleSelectEnd)
-    proseEl.addEventListener('touchend', handleSelectEnd)
-    proseEl.addEventListener('mousedown', handleMouseDown)
+    const scheduleEvaluation = (delayMs) => {
+      if (selectionTimerRef.current) {
+        clearTimeout(selectionTimerRef.current)
+      }
+      selectionTimerRef.current = setTimeout(evaluateSelection, delayMs)
+    }
+
+    const handleSelectionChange = () => {
+      // Wait slightly longer while touch/mouse is still held down so mobile handles settle
+      scheduleEvaluation(isPointerDownRef.current ? 180 : 80)
+    }
+
+    const handlePointerDown = () => {
+      isPointerDownRef.current = true
+    }
+
+    const handlePointerUp = () => {
+      isPointerDownRef.current = false
+      scheduleEvaluation(40)
+    }
+
+    document.addEventListener('selectionchange', handleSelectionChange)
+    proseEl.addEventListener('pointerdown', handlePointerDown, { passive: true })
+    window.addEventListener('pointerup', handlePointerUp, { passive: true })
+    window.addEventListener('pointercancel', handlePointerUp, { passive: true })
 
     return () => {
-      proseEl.removeEventListener('mouseup', handleSelectEnd)
-      proseEl.removeEventListener('touchend', handleSelectEnd)
-      proseEl.removeEventListener('mousedown', handleMouseDown)
+      if (selectionTimerRef.current) {
+        clearTimeout(selectionTimerRef.current)
+      }
+      document.removeEventListener('selectionchange', handleSelectionChange)
+      proseEl.removeEventListener('pointerdown', handlePointerDown)
+      window.removeEventListener('pointerup', handlePointerUp)
+      window.removeEventListener('pointercancel', handlePointerUp)
     }
-  }, [onSelectionChange])
+  }, [])
 
   const handleProseClick = (e) => {
+    // Do not hijack click as "edit highlight" when user just finished selecting text
+    const sel = window.getSelection ? window.getSelection() : null
+    if (sel && !sel.isCollapsed && sel.toString().replace(/\s+/g, ' ').trim().length > 0) {
+      return
+    }
+
     const mark = e.target.closest ? e.target.closest('mark[data-highlight-id]') : null
     if (mark && onClickHighlight) {
       const hlId = mark.getAttribute('data-highlight-id')

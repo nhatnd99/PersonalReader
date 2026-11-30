@@ -67,7 +67,7 @@ export function createAnchorFromSelection(proseEl) {
   if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return null
 
   const range = sel.getRangeAt(0)
-  const selectedText = sel.toString().trim()
+  const selectedText = sel.toString().replace(/\s+/g, ' ').trim()
   if (!selectedText) return null
 
   if (!proseEl.contains(range.commonAncestorContainer)) return null
@@ -87,6 +87,9 @@ export function createAnchorFromSelection(proseEl) {
       : startBlock.textContent.length
 
   const blockText = startBlock.textContent || ''
+  const endBlockText = endBlock === startBlock ? '' : endBlock.textContent || ''
+  const combinedParagraph = endBlockText ? `${blockText} ${endBlockText}` : blockText
+
   const prefixContext = blockText.slice(Math.max(0, startOffset - 40), startOffset)
   const suffixContext = blockText.slice(endOffset, Math.min(blockText.length, endOffset + 40))
 
@@ -96,9 +99,13 @@ export function createAnchorFromSelection(proseEl) {
     endOffset
   )
 
+  const rect = range.getBoundingClientRect()
+  const selectionKey = `${contentSequence}:${startBlockId}:${startOffset}:${endBlockId}:${endOffset}:${selectedText}`
+
   return {
+    selectionKey,
     selectedText,
-    rect: range.getBoundingClientRect(),
+    rect,
     anchorData: {
       contentSequence,
       startBlockId,
@@ -113,7 +120,7 @@ export function createAnchorFromSelection(proseEl) {
       sentence,
       previousSentence,
       nextSentence,
-      surroundingParagraph: blockText.slice(0, 1500),
+      surroundingParagraph: combinedParagraph.slice(0, 1500),
     },
   }
 }
@@ -123,13 +130,16 @@ export function createAnchorFromSelection(proseEl) {
  * then prefix+text+suffix context, then text fallback.
  */
 export function resolveTextOffsetsInBlock(blockText, anchorData) {
-  const target = anchorData?.selectedText || ''
+  const target = (anchorData?.selectedText || '').replace(/\s+/g, ' ').trim()
   if (!target || !blockText) return null
 
   const { startOffset = 0, endOffset = 0, prefixContext = '', suffixContext = '' } = anchorData
 
   // 1. Exact offset match
-  if (endOffset > startOffset && blockText.slice(startOffset, endOffset).trim() === target.trim()) {
+  if (
+    endOffset > startOffset &&
+    blockText.slice(startOffset, endOffset).replace(/\s+/g, ' ').trim() === target
+  ) {
     return { start: startOffset, end: endOffset }
   }
 

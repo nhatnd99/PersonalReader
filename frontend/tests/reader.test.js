@@ -73,4 +73,15 @@ describe('Phase 3 Frontend Reader Utilities', () => {
       })
     ).toBeNull()
   })
+
+  it('resolves normalized multi-whitespace selections across inline formatting', () => {
+    const blockText = 'This   is\na formatted   paragraph.'
+    expect(
+      resolveTextOffsetsInBlock(blockText, {
+        selectedText: 'is a formatted',
+        startOffset: 7,
+        endOffset: 21,
+      })
+    ).toEqual({ start: 7, end: 21 })
+  })
 })

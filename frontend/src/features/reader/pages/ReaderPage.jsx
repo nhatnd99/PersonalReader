@@ -184,9 +184,19 @@ export default function ReaderPage() {
     }
   }
 
-  const handleLookUp = async () => {
-    if (!selection) return
-    const meta = selection
+  const handleSelectionChange = useCallback((sel) => {
+    setSelection(sel)
+    if (sel) setActiveHighlight(null)
+  }, [])
+
+  const handleClickHighlight = useCallback((hl) => {
+    setActiveHighlight(hl)
+    setSelection(null)
+  }, [])
+
+  const handleLookUp = async (metaOverride = null) => {
+    const meta = metaOverride || selection
+    if (!meta || lookupLoading) return
     setLookupSelectionMeta(meta)
     setLookupOpen(true)
     setLookupLoading(true)
@@ -378,14 +388,8 @@ export default function ReaderPage() {
           preferences={preferences}
           containerRef={scrollContainerRef}
           highlights={highlights}
-          onSelectionChange={(sel) => {
-            setSelection(sel)
-            if (sel) setActiveHighlight(null)
-          }}
-          onClickHighlight={(hl) => {
-            setActiveHighlight(hl)
-            setSelection(null)
-          }}
+          onSelectionChange={handleSelectionChange}
+          onClickHighlight={handleClickHighlight}
         />
       </div>
 
@@ -402,7 +406,7 @@ export default function ReaderPage() {
           await deleteHighlight(id)
           setActiveHighlight(null)
         }}
-        onLookUp={handleLookUp}
+        onLookUp={() => handleLookUp()}
         onAddNote={handleOpenNoteFromSelection}
         onBookmark={handleBookmarkFromSelection}
       />
@@ -416,8 +420,7 @@ export default function ReaderPage() {
         onClose={() => setLookupOpen(false)}
         onRetry={() => {
           if (lookupSelectionMeta) {
-            setSelection(lookupSelectionMeta)
-            handleLookUp()
+            handleLookUp(lookupSelectionMeta)
           }
         }}
         onSaveToVocabulary={handleSaveToVocabulary}
