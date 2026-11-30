@@ -233,10 +233,18 @@ export function useReadingProgress({
     }
   }, [contents, tocEntries, containerRef, onActiveTocChange, scheduleSave, persistProgress])
 
+  const forceSave = useCallback(() => {
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current)
+      saveTimerRef.current = null
+    }
+    return persistProgress(latestProgressRef.current)
+  }, [persistProgress])
+
   return {
     progress,
     setProgress,
     scrollToLocation,
-    forceSave: () => persistProgress(latestProgressRef.current),
+    forceSave,
   }
 }

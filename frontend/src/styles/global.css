@@ -41,3 +41,101 @@ button {
   cursor: pointer;
   font-family: inherit;
 }
+
+/* PWA Update Notification Toast */
+.rf-update-toast {
+  position: fixed;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100vw - 1.5rem);
+  max-width: 400px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.35);
+  z-index: 110;
+}
+
+@media (min-width: 768px) {
+  .rf-update-toast {
+    left: auto;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    transform: none;
+  }
+}
+
+.rf-update-toast-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.rf-update-toast-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.rf-update-toast-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.rf-update-toast-error {
+  margin-top: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+  font-size: 0.78rem;
+}
+
+.rf-update-toast-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.rf-update-btn-secondary {
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.rf-update-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.rf-update-btn-primary {
+  min-height: 36px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--color-primary, #1a73e8);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.rf-update-btn-primary:hover:not(:disabled) {
+  background: var(--color-primary-dark, #1557b0);
+}
+
+.rf-update-btn-primary:disabled,
+.rf-update-btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

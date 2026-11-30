@@ -1,6 +1,8 @@
 import React, { Suspense, lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { AuthProvider } from '../features/auth/context/AuthContext.jsx'
+import { PwaUpdateProvider } from '../features/pwa/PwaUpdateContext.jsx'
+import UpdateNotification from '../features/pwa/UpdateNotification.jsx'
 import ProtectedRoute from '../components/ProtectedRoute.jsx'
 import GuestRoute from '../components/GuestRoute.jsx'
 import AppLayout from '../components/layout/AppLayout.jsx'
@@ -16,9 +18,10 @@ const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'))
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Suspense fallback={<div className="app-loading">Loading…</div>}>
-        <Routes>
+    <PwaUpdateProvider>
+      <AuthProvider>
+        <Suspense fallback={<div className="app-loading">Loading…</div>}>
+          <Routes>
           <Route
             path="/login"
             element={
@@ -91,8 +94,10 @@ export default function App() {
             }
           />
           <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </Suspense>
-    </AuthProvider>
+          </Routes>
+        </Suspense>
+        <UpdateNotification />
+      </AuthProvider>
+    </PwaUpdateProvider>
   )
 }

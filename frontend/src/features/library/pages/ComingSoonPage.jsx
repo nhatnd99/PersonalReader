@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../auth/hooks/useAuth.js'
+import { formatBuildLabel } from '../../../utils/appVersion.js'
 
 export default function ComingSoonPage({ title, icon, description, showProfile = false }) {
   const { user } = useAuth()
@@ -24,6 +25,7 @@ export default function ComingSoonPage({ title, icon, description, showProfile =
             <div><strong>Name:</strong> {user.displayName}</div>
             <div><strong>Email:</strong> {user.email}</div>
             <div><strong>Status:</strong> {user.isActive ? 'Active' : 'Inactive'}</div>
+            <div><strong>App Version:</strong> <code>{formatBuildLabel()}</code></div>
           </div>
         </div>
       )}

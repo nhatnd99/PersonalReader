@@ -7,6 +7,7 @@ import { useTableOfContents } from '../hooks/useTableOfContents.js'
 import { useReadingProgress } from '../hooks/useReadingProgress.js'
 import { useRealtimeSync } from '../hooks/useRealtimeSync.js'
 import { useAnnotations } from '../hooks/useAnnotations.js'
+import { usePwaUpdate } from '../../pwa/PwaUpdateContext.jsx'
 import { getOrCreateDeviceId } from '../utils/progressCalculator.js'
 import ReaderHeader from '../components/ReaderHeader.jsx'
 import ReaderContent from '../components/ReaderContent.jsx'
@@ -106,7 +107,7 @@ export default function ReaderPage() {
 
   const [syncStatusProxy, setSyncStatusProxy] = useState('synced')
 
-  const { progress, setProgress, scrollToLocation } = useReadingProgress({
+  const { progress, setProgress, scrollToLocation, forceSave } = useReadingProgress({
     bookId,
     contents: bundle?.contents,
     tocEntries,
@@ -116,6 +117,11 @@ export default function ReaderPage() {
     onActiveTocChange: setActiveEntryId,
     onSyncStateChange: setSyncStatusProxy,
   })
+
+  const { registerBeforeUpdateHook } = usePwaUpdate()
+  useEffect(() => {
+    return registerBeforeUpdateHook(forceSave)
+  }, [registerBeforeUpdateHook, forceSave])
 
   // Deep-link jump from Vocabulary Collection (?seq=...&block=...)
   useEffect(() => {
