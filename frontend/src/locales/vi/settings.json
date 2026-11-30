@@ -1,0 +1,50 @@
+{
+  "title": "Cài đặt",
+  "subtitle": "Tùy chỉnh giao diện, ngôn ngữ, định dạng đọc mặc định và tài khoản.",
+  "appearance": {
+    "title": "Giao diện",
+    "description": "Chọn giao diện hiển thị cho bảng điều khiển và thư viện.",
+    "appTheme": "Chủ đề ứng dụng",
+    "light": "Sáng",
+    "dark": "Tối",
+    "system": "Theo hệ thống",
+    "readerTheme": "Giao diện trình đọc mặc định",
+    "readerThemeDesc": "Áp dụng độc lập bên trong trình đọc sách.",
+    "sepia": "Giấy vàng (Sepia)"
+  },
+  "language": {
+    "title": "Ngôn ngữ",
+    "description": "Thiết lập ngôn ngữ giao diện tách biệt với ngôn ngữ dịch từ vựng.",
+    "uiLanguage": "Ngôn ngữ giao diện",
+    "english": "English",
+    "vietnamese": "Tiếng Việt",
+    "vocabTarget": "Ngôn ngữ dịch từ vựng",
+    "vocabTargetDesc": "Nghĩa theo ngữ cảnh khi tra từ sẽ được dịch sang ngôn ngữ này.",
+    "targetVietnamese": "Tiếng Việt"
+  },
+  "reading": {
+    "title": "Tùy chọn đọc sách",
+    "description": "Cấu hình chữ và bố cục mặc định cho trình đọc tự căn dòng.",
+    "fontSize": "Cỡ chữ",
+    "fontFamily": "Phông chữ",
+    "lineHeight": "Giãn dòng",
+    "contentWidth": "Độ rộng nội dung",
+    "paragraphSpacing": "Khoảng cách đoạn"
+  },
+  "sync": {
+    "title": "Đồng bộ hóa",
+    "description": "Trạng thái đồng bộ tiến độ đọc và ghi chú đa thiết bị.",
+    "status": "Kết nối",
+    "lastChecked": "Kiểm tra gần nhất",
+    "online": "Trực tuyến & sẵn sàng đồng bộ",
+    "offline": "Ngoại tuyến (thay đổi được lưu cục bộ)"
+  },
+  "account": {
+    "title": "Tài khoản & Thông tin ứng dụng",
+    "name": "Tên hiển thị",
+    "email": "Email",
+    "status": "Trạng thái tài khoản",
+    "version": "Phiên bản ứng dụng",
+    "signOut": "Đăng xuất"
+  }
+}

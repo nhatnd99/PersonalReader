@@ -1,0 +1,64 @@
+{
+  "appName": "ReadFlow",
+  "appSubtitle": "Personal Reader",
+  "nav": {
+    "library": "My Library",
+    "history": "Reading History",
+    "vocabulary": "Vocabulary",
+    "settings": "Settings",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "signOut": "Sign out"
+  },
+  "actions": {
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "deleting": "Deleting…",
+    "edit": "Edit",
+    "retry": "Retry",
+    "back": "Back",
+    "backToLibrary": "Back to My Library",
+    "open": "Open",
+    "add": "Add",
+    "updateNow": "Update Now",
+    "updating": "Updating…",
+    "later": "Later",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "status": {
+    "loading": "Loading…",
+    "active": "Active",
+    "inactive": "Inactive",
+    "synced": "Synced",
+    "syncing": "Syncing…",
+    "offline": "Offline",
+    "syncError": "Sync error"
+  },
+  "pwa": {
+    "updateTitle": "A new version is available!",
+    "updateDesc": "We've improved your reading experience and fixed some issues. Update now to get the latest version."
+  },
+  "auth": {
+    "welcomeBack": "Welcome back",
+    "loginSubtitle": "Sign in to continue reading",
+    "email": "Email",
+    "password": "Password",
+    "displayName": "Display Name",
+    "signIn": "Sign In",
+    "signingIn": "Signing in…",
+    "createAccount": "Create Account",
+    "creatingAccount": "Creating account…",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "signUp": "Sign up",
+    "loginLink": "Sign in"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved."
+  }
+}

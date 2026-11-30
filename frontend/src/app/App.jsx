@@ -14,6 +14,7 @@ const RegisterPage = lazy(() => import('../features/auth/pages/RegisterPage.jsx'
 const ComingSoonPage = lazy(() => import('../features/library/pages/ComingSoonPage.jsx'))
 const ReaderPage = lazy(() => import('../features/reader/pages/ReaderPage.jsx'))
 const VocabularyPage = lazy(() => import('../features/vocabulary/pages/VocabularyPage.jsx'))
+const SettingsPage = lazy(() => import('../features/settings/pages/SettingsPage.jsx'))
 const NotFoundPage = lazy(() => import('./NotFoundPage.jsx'))
 
 export default function App() {
@@ -75,12 +76,7 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <AppLayout>
-                  <ComingSoonPage
-                    title="Settings"
-                    icon="⚙️"
-                    description="Reader theme, typography, and offline sync preferences will be added in upcoming phases."
-                    showProfile
-                  />
+                  <SettingsPage />
                 </AppLayout>
               </ProtectedRoute>
             }

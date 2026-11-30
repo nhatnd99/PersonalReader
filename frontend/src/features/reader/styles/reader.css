@@ -227,7 +227,13 @@
 }
 
 .rf-reader-prose p {
-  margin: 0 0 1em;
+  margin: 0 0 var(--reader-para-spacing, 1em);
+}
+
+@media (max-width: 639px) {
+  .rf-reader-btn-label {
+    display: none;
+  }
 }
 
 .rf-reader-prose ul,
@@ -398,6 +404,9 @@
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 }
 
 .rf-toolbar-action:hover {

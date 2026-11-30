@@ -1,0 +1,71 @@
+{
+  "header": {
+    "library": "Library",
+    "toc": "Contents",
+    "tools": "Notes & Marks",
+    "settings": "Reader",
+    "percentRead": "{{percent}}% read"
+  },
+  "loading": "Loading book content…",
+  "errorTitle": "Unable to Open Book",
+  "emptyContent": "No readable content found for this book.",
+  "remoteBanner": "Reading position updated on another device",
+  "jumpThere": "Jump there",
+  "dismiss": "Dismiss",
+  "toc": {
+    "title": "Table of Contents",
+    "empty": "No chapters detected.",
+    "edit": "Edit TOC",
+    "done": "Done",
+    "resetAuto": "Reset to Auto"
+  },
+  "settings": {
+    "title": "Reader Settings",
+    "theme": "Reading Theme",
+    "themeLight": "Light",
+    "themeSepia": "Sepia",
+    "themeDark": "Dark",
+    "fontFamily": "Font Family",
+    "fontSerif": "Serif",
+    "fontSans": "Sans",
+    "fontMono": "Mono",
+    "fontSize": "Font Size",
+    "lineHeight": "Line Spacing",
+    "contentWidth": "Reading Width",
+    "paragraphSpacing": "Paragraph Spacing"
+  },
+  "selection": {
+    "highlight": "Highlight {{color}}",
+    "changeColor": "Change to {{color}}",
+    "lookUp": "Translate",
+    "note": "Note",
+    "bookmark": "Bookmark",
+    "remove": "Remove"
+  },
+  "lookup": {
+    "title": "Vocabulary Lookup",
+    "loading": "Analyzing context & translating…",
+    "contextualMeaning": "Contextual Meaning (Vietnamese)",
+    "generalMeaning": "General meaning",
+    "save": "Save to Vocabulary",
+    "saving": "Saving…",
+    "saved": "Saved to Vocabulary!",
+    "addNote": "Add Note",
+    "pronounce": "Pronounce"
+  },
+  "annotations": {
+    "title": "Annotations",
+    "bookmarks": "Bookmarks",
+    "highlights": "Highlights",
+    "notes": "Notes",
+    "addBookmarkHere": "Bookmark Current Position",
+    "noBookmarks": "No bookmarks yet. Bookmark any passage or current position.",
+    "noHighlights": "No highlights yet. Select text in the reader to highlight.",
+    "noNotes": "No reading notes yet. Select text or add a note below.",
+    "newNote": "New Reading Note",
+    "noteTitlePlaceholder": "Note title (optional)",
+    "noteContentPlaceholder": "Write your thoughts or summary…",
+    "saveNote": "Save Note",
+    "jump": "Jump"
+  }
+}

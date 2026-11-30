@@ -1,0 +1,71 @@
+{
+  "header": {
+    "library": "Thư viện",
+    "toc": "Mục lục",
+    "tools": "Ghi chú",
+    "settings": "Hiển thị",
+    "percentRead": "Đã đọc {{percent}}%"
+  },
+  "loading": "Đang tải nội dung sách…",
+  "errorTitle": "Không thể mở sách",
+  "emptyContent": "Không tìm thấy nội dung đọc cho cuốn sách này.",
+  "remoteBanner": "Vị trí đọc đã được cập nhật từ thiết bị khác",
+  "jumpThere": "Chuyển tới",
+  "dismiss": "Bỏ qua",
+  "toc": {
+    "title": "Mục lục",
+    "empty": "Không phát hiện chương nào.",
+    "edit": "Sửa mục lục",
+    "done": "Xong",
+    "resetAuto": "Khôi phục tự động"
+  },
+  "settings": {
+    "title": "Cài đặt trình đọc",
+    "theme": "Giao diện đọc",
+    "themeLight": "Sáng",
+    "themeSepia": "Giấy vàng",
+    "themeDark": "Tối",
+    "fontFamily": "Phông chữ",
+    "fontSerif": "Serif",
+    "fontSans": "Sans",
+    "fontMono": "Mono",
+    "fontSize": "Cỡ chữ",
+    "lineHeight": "Giãn dòng",
+    "contentWidth": "Độ rộng trang",
+    "paragraphSpacing": "Khoảng cách đoạn"
+  },
+  "selection": {
+    "highlight": "Tô màu {{color}}",
+    "changeColor": "Đổi sang màu {{color}}",
+    "lookUp": "Dịch từ",
+    "note": "Ghi chú",
+    "bookmark": "Đánh dấu",
+    "remove": "Xóa"
+  },
+  "lookup": {
+    "title": "Tra từ vựng",
+    "loading": "Đang phân tích ngữ cảnh & dịch…",
+    "contextualMeaning": "Nghĩa theo ngữ cảnh (Tiếng Việt)",
+    "generalMeaning": "Nghĩa phổ thông",
+    "save": "Lưu vào từ vựng",
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu vào từ vựng!",
+    "addNote": "Thêm ghi chú",
+    "pronounce": "Phát âm"
+  },
+  "annotations": {
+    "title": "Đánh dấu & Ghi chú",
+    "bookmarks": "Đánh dấu",
+    "highlights": "Highlight",
+    "notes": "Ghi chú",
+    "addBookmarkHere": "Đánh dấu vị trí hiện tại",
+    "noBookmarks": "Chưa có đánh dấu nào. Hãy chọn đoạn văn hoặc đánh dấu vị trí hiện tại.",
+    "noHighlights": "Chưa có highlight nào. Hãy bôi đen văn bản khi đọc để tô màu.",
+    "noNotes": "Chưa có ghi chú nào. Hãy chọn đoạn văn hoặc tạo ghi chú mới bên dưới.",
+    "newNote": "Ghi chú mới",
+    "noteTitlePlaceholder": "Tiêu đề ghi chú (không bắt buộc)",
+    "noteContentPlaceholder": "Viết cảm nhận hoặc tóm tắt của bạn…",
+    "saveNote": "Lưu ghi chú",
+    "jump": "Đi tới"
+  }
+}

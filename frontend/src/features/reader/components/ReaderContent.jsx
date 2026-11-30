@@ -115,6 +115,7 @@ export default function ReaderContent({
     '--reader-font-size': `${preferences.fontSize || 18}px`,
     '--reader-line-height': preferences.lineHeight || 1.75,
     '--reader-width': `${preferences.contentWidth || 720}px`,
+    '--reader-para-spacing': `${preferences.paragraphSpacing || 1}em`,
     '--reader-font-family': FONT_MAP[preferences.fontFamily] || FONT_MAP.serif,
   }
 

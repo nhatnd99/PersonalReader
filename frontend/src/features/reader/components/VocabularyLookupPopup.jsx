@@ -1,4 +1,6 @@
 import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Volume2, X, Check } from 'lucide-react'
 
 export default function VocabularyLookupPopup({
   isOpen,
@@ -10,6 +12,7 @@ export default function VocabularyLookupPopup({
   onSaveToVocabulary,
   onAddNote,
 }) {
+  const { t } = useTranslation(['reader', 'common'])
   const [isSaving, setIsSaving] = useState(false)
   const [savedMsg, setSavedMsg] = useState('')
   const [saveError, setSaveError] = useState('')
@@ -57,10 +60,11 @@ export default function VocabularyLookupPopup({
               <button
                 type="button"
                 onClick={handleSpeak}
-                title="Pronounce"
-                style={{ background: 'none', border: 'none', cursor: 'pointer', marginLeft: '0.35rem' }}
+                title={t('reader:lookup.pronounce')}
+                aria-label={t('reader:lookup.pronounce')}
+                style={{ background: 'none', border: 'none', cursor: 'pointer', marginLeft: '0.35rem', color: 'var(--r-muted)', verticalAlign: 'middle' }}
               >
-                🔊
+                <Volume2 size={15} />
               </button>
             </div>
           )}
@@ -68,29 +72,29 @@ export default function VocabularyLookupPopup({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close lookup"
-          style={{ background: 'none', border: 'none', fontSize: '1.35rem', cursor: 'pointer', color: 'var(--r-muted)' }}
+          aria-label={t('common:actions.close')}
+          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--r-muted)', padding: '4px' }}
         >
-          ×
+          <X size={18} />
         </button>
       </div>
 
       {isLoading ? (
         <div style={{ padding: '1rem 0', fontSize: '0.88rem', color: 'var(--r-muted)' }}>
-          Analyzing context & translating…
+          {t('reader:lookup.loading')}
         </div>
       ) : errorMessage ? (
         <div style={{ padding: '0.65rem', borderRadius: '8px', backgroundColor: 'rgba(239,68,68,0.1)', color: '#ef4444', fontSize: '0.84rem' }}>
           <div style={{ marginBottom: '0.5rem' }}>{errorMessage}</div>
           <button type="button" className="rf-reader-btn" onClick={onRetry}>
-            Retry
+            {t('common:actions.retry')}
           </button>
         </div>
       ) : lookupResult ? (
         <>
           <div style={{ marginBottom: '0.65rem' }}>
             <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--r-accent)', textTransform: 'uppercase' }}>
-              Contextual Meaning (Vietnamese)
+              {t('reader:lookup.contextualMeaning')}
             </div>
             <div style={{ fontSize: '0.98rem', fontWeight: 700, marginTop: '0.15rem' }}>
               {lookupResult.vietnameseMeaning}
@@ -104,7 +108,7 @@ export default function VocabularyLookupPopup({
 
           {lookupResult.generalMeaning && (
             <div style={{ marginBottom: '0.65rem', fontSize: '0.8rem', color: 'var(--r-muted)' }}>
-              <strong>General meaning:</strong> {lookupResult.generalMeaning}
+              <strong>{t('reader:lookup.generalMeaning')}:</strong> {lookupResult.generalMeaning}
             </div>
           )}
 
@@ -125,8 +129,9 @@ export default function VocabularyLookupPopup({
           )}
 
           {savedMsg && (
-            <div style={{ fontSize: '0.8rem', color: '#16a34a', fontWeight: 600, marginBottom: '0.5rem' }}>
-              ✓ {savedMsg}
+            <div style={{ fontSize: '0.8rem', color: '#16a34a', fontWeight: 600, marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+              <Check size={14} />
+              <span>{t('reader:lookup.saved')}</span>
             </div>
           )}
           {saveError && (
@@ -152,14 +157,14 @@ export default function VocabularyLookupPopup({
                 cursor: isSaving || savedMsg ? 'default' : 'pointer',
               }}
             >
-              {isSaving ? 'Saving…' : savedMsg ? 'Saved ✓' : '+ Save to Vocabulary'}
+              {isSaving ? t('reader:lookup.saving') : savedMsg ? t('reader:lookup.saved') : t('reader:lookup.save')}
             </button>
             <button
               type="button"
               className="rf-reader-btn"
               onClick={() => onAddNote(lookupResult)}
             >
-              📝 Add Note
+              {t('reader:lookup.addNote')}
             </button>
           </div>
         </>

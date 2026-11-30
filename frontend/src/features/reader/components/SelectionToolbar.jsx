@@ -1,4 +1,6 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
+import { Languages, StickyNote, Bookmark, Trash2 } from 'lucide-react'
 
 const COLORS = [
   { id: 'yellow', hex: '#facc15', label: 'Yellow' },
@@ -18,6 +20,7 @@ export default function SelectionToolbar({
   onAddNote,
   onBookmark,
 }) {
+  const { t } = useTranslation('reader')
   const targetRect = activeHighlight?.rect || selection?.rect
   if (!targetRect) return null
 
@@ -71,7 +74,8 @@ export default function SelectionToolbar({
           className="rf-toolbar-action"
           onClick={() => onAddNote(activeHighlight)}
         >
-          📝 Note
+          <StickyNote size={14} strokeWidth={2} />
+          <span>{t('selection.note')}</span>
         </button>
         <button
           type="button"
@@ -79,7 +83,8 @@ export default function SelectionToolbar({
           style={{ color: '#fca5a5' }}
           onClick={() => onDeleteHighlight(activeHighlight.id)}
         >
-          🗑️ Remove
+          <Trash2 size={14} strokeWidth={2} />
+          <span>{t('selection.remove')}</span>
         </button>
       </div>
     )
@@ -93,18 +98,22 @@ export default function SelectionToolbar({
           type="button"
           className="rf-hl-dot"
           style={{ backgroundColor: c.hex }}
-          title={`Highlight ${c.label}`}
+          title={t('selection.highlight', { color: c.label })}
+          aria-label={t('selection.highlight', { color: c.label })}
           onClick={() => onHighlight(c.id)}
         />
       ))}
       <button type="button" className="rf-toolbar-action" onClick={onLookUp}>
-        🔍 Look Up
+        <Languages size={14} strokeWidth={2} />
+        <span>{t('selection.lookUp')}</span>
       </button>
       <button type="button" className="rf-toolbar-action" onClick={() => onAddNote(selection)}>
-        📝 Note
+        <StickyNote size={14} strokeWidth={2} />
+        <span>{t('selection.note')}</span>
       </button>
       <button type="button" className="rf-toolbar-action" onClick={onBookmark}>
-        🔖 Bookmark
+        <Bookmark size={14} strokeWidth={2} />
+        <span>{t('selection.bookmark')}</span>
       </button>
     </div>
   )

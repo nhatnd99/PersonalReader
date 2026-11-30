@@ -1,0 +1,64 @@
+{
+  "appName": "ReadFlow",
+  "appSubtitle": "Trình đọc sách cá nhân",
+  "nav": {
+    "library": "Thư viện",
+    "history": "Lịch sử đọc",
+    "vocabulary": "Từ vựng",
+    "settings": "Cài đặt",
+    "openMenu": "Mở menu điều hướng",
+    "closeMenu": "Đóng menu điều hướng",
+    "signOut": "Đăng xuất"
+  },
+  "actions": {
+    "save": "Lưu",
+    "saving": "Đang lưu…",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "delete": "Xóa",
+    "deleting": "Đang xóa…",
+    "edit": "Chỉnh sửa",
+    "retry": "Thử lại",
+    "back": "Quay lại",
+    "backToLibrary": "Quay lại Thư viện",
+    "open": "Mở",
+    "add": "Thêm",
+    "updateNow": "Cập nhật ngay",
+    "updating": "Đang cập nhật…",
+    "later": "Để sau",
+    "previous": "Trước",
+    "next": "Sau"
+  },
+  "status": {
+    "loading": "Đang tải…",
+    "active": "Đang hoạt động",
+    "inactive": "Ngừng hoạt động",
+    "synced": "Đã đồng bộ",
+    "syncing": "Đang đồng bộ…",
+    "offline": "Ngoại tuyến",
+    "syncError": "Lỗi đồng bộ"
+  },
+  "pwa": {
+    "updateTitle": "Đã có phiên bản mới!",
+    "updateDesc": "Chúng tôi đã cải thiện trải nghiệm đọc và sửa một số lỗi. Cập nhật ngay để dùng phiên bản mới nhất."
+  },
+  "auth": {
+    "welcomeBack": "Chào mừng trở lại",
+    "loginSubtitle": "Đăng nhập để tiếp tục đọc sách",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "displayName": "Tên hiển thị",
+    "signIn": "Đăng nhập",
+    "signingIn": "Đang đăng nhập…",
+    "createAccount": "Tạo tài khoản",
+    "creatingAccount": "Đang tạo tài khoản…",
+    "noAccount": "Chưa có tài khoản?",
+    "haveAccount": "Đã có tài khoản?",
+    "signUp": "Đăng ký",
+    "loginLink": "Đăng nhập"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "description": "Trang bạn đang tìm không tồn tại hoặc đã được di chuyển."
+  }
+}

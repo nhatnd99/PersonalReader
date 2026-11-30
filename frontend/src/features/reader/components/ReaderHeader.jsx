@@ -1,5 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { ArrowLeft, ListTree, Bookmark, Type } from 'lucide-react'
 import SyncStatus from './SyncStatus.jsx'
 
 export default function ReaderHeader({
@@ -15,12 +17,20 @@ export default function ReaderHeader({
   syncProvider,
   onSyncRetry,
 }) {
+  const { t } = useTranslation('reader')
+
   return (
     <header className="rf-reader-header">
       <div className="rf-reader-header-left">
-        <Link to="/" className="rf-reader-btn" style={{ textDecoration: 'none' }} title="Back to Library">
-          <span>←</span>
-          <span>Library</span>
+        <Link
+          to="/"
+          className="rf-reader-btn"
+          style={{ textDecoration: 'none' }}
+          title={t('header.library')}
+          aria-label={t('header.library')}
+        >
+          <ArrowLeft size={16} strokeWidth={2} />
+          <span className="rf-reader-btn-label">{t('header.library')}</span>
         </Link>
 
         <h1 className="rf-reader-book-title" title={bookTitle}>
@@ -29,7 +39,7 @@ export default function ReaderHeader({
       </div>
 
       <div className="rf-reader-header-right">
-        <span className="rf-progress-pill" title="Reading progress">
+        <span className="rf-progress-pill" title={t('header.percentRead', { percent: Math.round(readingPercentage || 0) })}>
           {Math.round(readingPercentage || 0)}%
         </span>
 
@@ -38,10 +48,11 @@ export default function ReaderHeader({
           className={`rf-reader-btn ${tocOpen ? 'active' : ''}`}
           onClick={onToggleToc}
           aria-expanded={tocOpen}
-          title="Table of Contents"
+          title={t('header.toc')}
+          aria-label={t('header.toc')}
         >
-          <span>📑</span>
-          <span>TOC</span>
+          <ListTree size={16} strokeWidth={2} />
+          <span className="rf-reader-btn-label">{t('header.toc')}</span>
         </button>
 
         <button
@@ -49,10 +60,11 @@ export default function ReaderHeader({
           className={`rf-reader-btn ${toolsOpen ? 'active' : ''}`}
           onClick={onToggleTools}
           aria-expanded={toolsOpen}
-          title="Bookmarks, Highlights & Notes"
+          title={t('header.tools')}
+          aria-label={t('header.tools')}
         >
-          <span>🔖</span>
-          <span>Tools</span>
+          <Bookmark size={16} strokeWidth={2} />
+          <span className="rf-reader-btn-label">{t('header.tools')}</span>
         </button>
 
         <button
@@ -60,9 +72,10 @@ export default function ReaderHeader({
           className={`rf-reader-btn ${settingsOpen ? 'active' : ''}`}
           onClick={onToggleSettings}
           aria-expanded={settingsOpen}
-          title="Reading Settings"
+          title={t('header.settings')}
+          aria-label={t('header.settings')}
         >
-          <span>Aa</span>
+          <Type size={16} strokeWidth={2} />
         </button>
 
         <SyncStatus status={syncStatus} provider={syncProvider} onRetry={onSyncRetry} />

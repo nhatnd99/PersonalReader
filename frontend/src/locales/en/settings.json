@@ -1,0 +1,50 @@
+{
+  "title": "Settings",
+  "subtitle": "Customize appearance, language, reading defaults, and account preferences.",
+  "appearance": {
+    "title": "Appearance",
+    "description": "Choose how ReadFlow looks across the dashboard and library.",
+    "appTheme": "Application Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "readerTheme": "Default Reader Theme",
+    "readerThemeDesc": "Applies independently inside the book reader.",
+    "sepia": "Sepia"
+  },
+  "language": {
+    "title": "Language",
+    "description": "Set the interface language separately from your vocabulary translation target.",
+    "uiLanguage": "Interface Language",
+    "english": "English",
+    "vietnamese": "Tiếng Việt (Vietnamese)",
+    "vocabTarget": "Vocabulary Translation Target",
+    "vocabTargetDesc": "Contextual definitions are translated into this language.",
+    "targetVietnamese": "Vietnamese (Tiếng Việt)"
+  },
+  "reading": {
+    "title": "Reading Preferences",
+    "description": "Default typography and layout settings for the reflow reader.",
+    "fontSize": "Font Size",
+    "fontFamily": "Font Family",
+    "lineHeight": "Line Height",
+    "contentWidth": "Content Width",
+    "paragraphSpacing": "Paragraph Spacing"
+  },
+  "sync": {
+    "title": "Synchronization",
+    "description": "Cross-device reading progress and annotations sync status.",
+    "status": "Connection",
+    "lastChecked": "Last Checked",
+    "online": "Online & ready to sync",
+    "offline": "Offline (changes saved locally)"
+  },
+  "account": {
+    "title": "Account & App Info",
+    "name": "Display Name",
+    "email": "Email",
+    "status": "Account Status",
+    "version": "App Version",
+    "signOut": "Sign Out"
+  }
+}

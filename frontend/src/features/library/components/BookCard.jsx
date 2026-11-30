@@ -1,21 +1,26 @@
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { BookOpen, MoreVertical, Eye, Pencil, Trash2 } from 'lucide-react'
 import { formatBytes, formatDate } from '../utils/formatters.js'
+import Button from '../../../components/ui/Button.jsx'
 
 export default function BookCard({ book, onSelect, onEdit, onDelete }) {
+  const { t } = useTranslation('library')
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const file = book.files?.[0]
+
   const metaSummary = book.totalPages
-    ? `${book.totalPages} pages • ${(book.totalWords || 0).toLocaleString()} words`
+    ? `${t('book.pages', { count: book.totalPages })} • ${t('book.words', {
+        count: (book.totalWords || 0).toLocaleString(),
+      })}`
     : file
     ? formatBytes(file.fileSize)
     : '—'
 
-  const statusLabel =
-    book.processingStatus === 'COMPLETED' || book.status === 'ready'
-      ? 'Ready'
-      : book.processingStatus || book.status
+  const isReady = book.processingStatus === 'COMPLETED' || book.status === 'ready'
+  const statusLabel = isReady ? t('book.statusReady') : t('book.statusProcessing')
 
   return (
     <div
@@ -30,31 +35,21 @@ export default function BookCard({ book, onSelect, onEdit, onDelete }) {
         }
       }}
     >
-      {/* Default Book Cover Placeholder */}
       <div className="rf-book-cover">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-          <span className={`rf-badge ${book.status === 'ready' ? 'rf-badge-ready' : 'rf-badge-pending'}`}>
+          <span className={`rf-badge ${isReady ? 'rf-badge--success' : 'rf-badge--warning'}`}>
             {statusLabel}
           </span>
 
           <div style={{ position: 'relative' }} onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
+              className="rf-icon-btn"
               onClick={() => setMenuOpen(!menuOpen)}
-              style={{
-                background: 'rgba(255,255,255,0.85)',
-                border: '1px solid #e2e8f0',
-                fontSize: '1.1rem',
-                cursor: 'pointer',
-                color: '#475569',
-                minWidth: '34px',
-                minHeight: '34px',
-                borderRadius: '8px',
-              }}
               title="Book actions"
               aria-label={`Actions for ${book.title}`}
             >
-              ⋮
+              <MoreVertical size={16} strokeWidth={2} />
             </button>
 
             {menuOpen && (
@@ -63,96 +58,50 @@ export default function BookCard({ book, onSelect, onEdit, onDelete }) {
                   style={{ position: 'fixed', inset: 0, zIndex: 10 }}
                   onClick={() => setMenuOpen(false)}
                 />
-                <div
-                  style={{
-                    position: 'absolute',
-                    right: 0,
-                    top: 'calc(100% + 4px)',
-                    backgroundColor: '#fff',
-                    borderRadius: '8px',
-                    boxShadow: '0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05)',
-                    border: '1px solid #e2e8f0',
-                    width: '165px',
-                    zIndex: 20,
-                    overflow: 'hidden',
-                  }}
-                >
+                <div className="rf-user-dropdown" style={{ width: '175px', zIndex: 20 }}>
                   <button
                     type="button"
+                    className="rf-dropdown-item"
                     onClick={() => {
                       setMenuOpen(false)
                       navigate(`/reader/${book.id}`)
                     }}
-                    style={{
-                      width: '100%',
-                      padding: '0.65rem 1rem',
-                      textAlign: 'left',
-                      background: 'none',
-                      border: 'none',
-                      fontSize: '0.85rem',
-                      cursor: 'pointer',
-                      color: '#1d4ed8',
-                      fontWeight: 600,
-                    }}
                   >
-                    📖 Open Book
+                    <BookOpen size={15} />
+                    {t('book.readNow')}
                   </button>
                   <button
                     type="button"
+                    className="rf-dropdown-item"
                     onClick={() => {
                       setMenuOpen(false)
                       onSelect && onSelect(book)
                     }}
-                    style={{
-                      width: '100%',
-                      padding: '0.65rem 1rem',
-                      textAlign: 'left',
-                      background: 'none',
-                      border: 'none',
-                      fontSize: '0.85rem',
-                      cursor: 'pointer',
-                      color: '#334155',
-                    }}
                   >
-                    👁️ View Details
+                    <Eye size={15} />
+                    {t('book.details')}
                   </button>
                   <button
                     type="button"
+                    className="rf-dropdown-item"
                     onClick={() => {
                       setMenuOpen(false)
-                      onEdit(book)
-                    }}
-                    style={{
-                      width: '100%',
-                      padding: '0.65rem 1rem',
-                      textAlign: 'left',
-                      background: 'none',
-                      border: 'none',
-                      fontSize: '0.85rem',
-                      cursor: 'pointer',
-                      color: '#334155',
+                      onEdit && onEdit(book)
                     }}
                   >
-                    ✏️ Edit Info
+                    <Pencil size={15} />
+                    {t('book.edit')}
                   </button>
                   <button
                     type="button"
+                    className="rf-dropdown-item danger"
                     onClick={() => {
                       setMenuOpen(false)
-                      onDelete(book)
-                    }}
-                    style={{
-                      width: '100%',
-                      padding: '0.65rem 1rem',
-                      textAlign: 'left',
-                      background: 'none',
-                      border: 'none',
-                      fontSize: '0.85rem',
-                      cursor: 'pointer',
-                      color: '#dc2626',
+                      onDelete && onDelete(book)
                     }}
                   >
-                    🗑️ Delete
+                    <Trash2 size={15} />
+                    {t('book.delete')}
                   </button>
                 </div>
               </>
@@ -160,53 +109,40 @@ export default function BookCard({ book, onSelect, onEdit, onDelete }) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          <span style={{ fontSize: '1.75rem' }}>📕</span>
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#1e40af', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            {book.language || 'English'}
-          </span>
+        <div className="rf-book-cover-emblem" aria-hidden="true">
+          <BookOpen size={22} strokeWidth={1.8} />
         </div>
+        <div />
       </div>
 
-      {/* Book Info Body */}
-      <div className="rf-book-card-body">
-        <div>
-          <h3
-            style={{
-              fontSize: '1rem',
-              fontWeight: 700,
-              color: '#0f172a',
-              margin: '0 0 0.3rem 0',
-              overflow: 'hidden',
-              display: '-webkit-box',
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: 'vertical',
-              lineHeight: 1.35,
-            }}
-            title={book.title}
-          >
-            {book.title}
-          </h3>
+      <div className="rf-book-body">
+        <h3 className="rf-book-title" title={book.title}>
+          {book.title}
+        </h3>
+        <p className="rf-book-author">{book.author || 'Unknown Author'}</p>
 
-          <p style={{ margin: '0 0 0.75rem 0', fontSize: '0.84rem', color: '#64748b', minHeight: '1.2rem' }}>
-            {book.author || 'Unknown Author'}
-          </p>
-        </div>
-
-        <div
-          style={{
-            marginTop: '0.5rem',
-            paddingTop: '0.65rem',
-            borderTop: '1px solid #f1f5f9',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            fontSize: '0.75rem',
-            color: '#94a3b8',
-          }}
-        >
+        <div className="rf-book-meta">
           <span>{metaSummary}</span>
           <span>{formatDate(book.createdAt)}</span>
+        </div>
+
+        <div className="rf-book-actions-row" onClick={(e) => e.stopPropagation()}>
+          <Button
+            variant="primary"
+            size="sm"
+            style={{ flex: 1 }}
+            onClick={() => navigate(`/reader/${book.id}`)}
+          >
+            <BookOpen size={15} strokeWidth={2} />
+            {t('book.readNow')}
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => onSelect && onSelect(book)}
+          >
+            {t('book.details')}
+          </Button>
         </div>
       </div>
     </div>

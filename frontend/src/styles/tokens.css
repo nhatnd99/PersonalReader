@@ -1,0 +1,106 @@
+/* ReadFlow Design System Tokens – Light & Dark Themes */
+
+:root {
+  color-scheme: light;
+
+  /* Core Surfaces */
+  --rf-bg: #f8fafc;
+  --rf-surface: #ffffff;
+  --rf-surface-2: #f1f5f9;
+  --rf-border: #e2e8f0;
+  --rf-border-subtle: #f1f5f9;
+
+  /* Brand & Accent */
+  --rf-primary: #2563eb;
+  --rf-primary-hover: #1d4ed8;
+  --rf-primary-soft: #eff6ff;
+  --rf-primary-text: #1d4ed8;
+
+  /* Text Hierarchy */
+  --rf-text: #0f172a;
+  --rf-text-secondary: #64748b;
+  --rf-text-muted: #94a3b8;
+
+  /* Semantic Status */
+  --rf-success: #16a34a;
+  --rf-success-soft: #dcfce7;
+  --rf-success-text: #15803d;
+  --rf-warning: #d97706;
+  --rf-warning-soft: #fef3c7;
+  --rf-warning-text: #b45309;
+  --rf-error: #dc2626;
+  --rf-error-soft: #fee2e2;
+  --rf-error-text: #b91c1c;
+
+  /* Elevation */
+  --rf-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --rf-shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --rf-shadow-lg: 0 18px 36px rgba(15, 23, 42, 0.14);
+  --rf-backdrop: rgba(15, 23, 42, 0.48);
+
+  /* Radii & Spacing */
+  --rf-radius-sm: 6px;
+  --rf-radius-md: 10px;
+  --rf-radius-lg: 14px;
+  --rf-radius-xl: 18px;
+  --rf-radius-full: 9999px;
+
+  /* Typography */
+  --rf-font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+  --rf-font-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+  --rf-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --rf-transition: 0.18s ease;
+
+  /* Legacy aliases for auth & shared components */
+  --color-primary: var(--rf-primary);
+  --color-primary-dark: var(--rf-primary-hover);
+  --color-bg: var(--rf-surface);
+  --color-surface: var(--rf-bg);
+  --color-text: var(--rf-text);
+  --color-text-secondary: var(--rf-text-secondary);
+  --color-border: var(--rf-border);
+  --radius: var(--rf-radius-md);
+  --shadow-sm: var(--rf-shadow-sm);
+  --shadow-md: var(--rf-shadow-md);
+  --font-sans: var(--rf-font-sans);
+  --transition: var(--rf-transition);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Core Surfaces */
+  --rf-bg: #0f172a;
+  --rf-surface: #1e293b;
+  --rf-surface-2: #273449;
+  --rf-border: #334155;
+  --rf-border-subtle: #273449;
+
+  /* Brand & Accent */
+  --rf-primary: #60a5fa;
+  --rf-primary-hover: #93c5fd;
+  --rf-primary-soft: rgba(96, 165, 250, 0.16);
+  --rf-primary-text: #93c5fd;
+
+  /* Text Hierarchy */
+  --rf-text: #f8fafc;
+  --rf-text-secondary: #94a3b8;
+  --rf-text-muted: #64748b;
+
+  /* Semantic Status */
+  --rf-success: #4ade80;
+  --rf-success-soft: rgba(74, 222, 128, 0.14);
+  --rf-success-text: #86efac;
+  --rf-warning: #fbbf24;
+  --rf-warning-soft: rgba(251, 191, 36, 0.14);
+  --rf-warning-text: #fde68a;
+  --rf-error: #f87171;
+  --rf-error-soft: rgba(248, 113, 113, 0.16);
+  --rf-error-text: #fca5a5;
+
+  /* Elevation */
+  --rf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --rf-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.32);
+  --rf-shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.45);
+  --rf-backdrop: rgba(2, 6, 23, 0.72);
+}

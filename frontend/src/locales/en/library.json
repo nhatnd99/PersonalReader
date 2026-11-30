@@ -1,0 +1,89 @@
+{
+  "dashboard": {
+    "welcome": "Welcome back, {{name}}",
+    "subtitle": "Continue your reading journey and build your vocabulary.",
+    "totalBooks": "Total Books",
+    "inProgress": "In Progress",
+    "completed": "Completed",
+    "continueReading": "Continue Reading",
+    "progressLabel": "{{percent}}% read"
+  },
+  "toolbar": {
+    "searchPlaceholder": "Search books by title or author…",
+    "sortNewest": "Newest First",
+    "sortOldest": "Oldest First",
+    "sortTitle": "Title A–Z",
+    "filterAll": "All Status",
+    "filterReady": "Ready",
+    "filterProcessing": "Processing",
+    "gridView": "Grid view",
+    "listView": "List view",
+    "uploadBook": "Upload PDF"
+  },
+  "book": {
+    "readNow": "Read Now",
+    "details": "Details",
+    "edit": "Edit",
+    "delete": "Delete",
+    "pages": "{{count}} pages",
+    "words": "{{count}} words",
+    "lastRead": "Last read {{date}}",
+    "notStarted": "Not started",
+    "statusReady": "Ready",
+    "statusProcessing": "Processing",
+    "statusFailed": "Failed"
+  },
+  "empty": {
+    "title": "Your library is empty",
+    "description": "Upload your first English PDF book to convert it into a clean, reflowable reading experience.",
+    "searchEmptyTitle": "No matching books",
+    "searchEmptyDesc": "Try adjusting your search query or filters.",
+    "cta": "Upload PDF Book"
+  },
+  "upload": {
+    "title": "Upload PDF Book",
+    "subtitle": "Convert an English PDF into a responsive, reflowable book.",
+    "dropzone": "Drag and drop a PDF file here, or click to browse",
+    "maxSize": "PDF only · Max {{size}}",
+    "bookTitle": "Book Title",
+    "author": "Author (optional)",
+    "language": "Book Language",
+    "submit": "Upload & Process",
+    "processing": "Processing PDF…",
+    "success": "\"{{title}}\" uploaded successfully!"
+  },
+  "editModal": {
+    "title": "Edit Book Details",
+    "bookTitle": "Title",
+    "author": "Author",
+    "description": "Description"
+  },
+  "deleteModal": {
+    "title": "Delete Book",
+    "confirmText": "Are you sure you want to delete \"{{title}}\"? This will permanently remove its reading progress, highlights, notes, and bookmarks."
+  },
+  "vocabulary": {
+    "title": "Vocabulary Collection",
+    "subtitle": "Words and phrases saved while reading.",
+    "searchPlaceholder": "Search words, meanings, or examples…",
+    "allBooks": "All Books",
+    "sortNewest": "Newest First",
+    "sortAlphabetical": "A–Z",
+    "emptyTitle": "No saved vocabulary yet",
+    "emptyDesc": "Select any English word or phrase while reading to look up its contextual Vietnamese meaning and save it here.",
+    "openInBook": "Open in book",
+    "pronounce": "Pronounce",
+    "contextualMeaning": "Contextual Meaning",
+    "personalNote": "Personal Note",
+    "editTitle": "Edit Vocabulary Entry",
+    "meaningLabel": "Vietnamese Meaning",
+    "noteLabel": "Personal Note",
+    "confirmRemove": "Remove \"{{word}}\" from your vocabulary collection?"
+  },
+  "history": {
+    "title": "Reading History",
+    "subtitle": "Your recently opened books and reading activity.",
+    "emptyTitle": "No reading history yet",
+    "emptyDesc": "Open any book from your library to start tracking your reading progress."
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "dashboard": {
+    "welcome": "Xin chào, {{name}}",
+    "subtitle": "Tiếp tục hành trình đọc sách và tích lũy từ vựng mỗi ngày.",
+    "totalBooks": "Tổng số sách",
+    "inProgress": "Đang đọc",
+    "completed": "Hoàn thành",
+    "continueReading": "Đọc tiếp",
+    "progressLabel": "Đã đọc {{percent}}%"
+  },
+  "toolbar": {
+    "searchPlaceholder": "Tìm sách theo tên hoặc tác giả…",
+    "sortNewest": "Mới nhất",
+    "sortOldest": "Cũ nhất",
+    "sortTitle": "Tên A–Z",
+    "filterAll": "Tất cả",
+    "filterReady": "Sẵn sàng",
+    "filterProcessing": "Đang xử lý",
+    "gridView": "Dạng lưới",
+    "listView": "Dạng danh sách",
+    "uploadBook": "Tải lên PDF"
+  },
+  "book": {
+    "readNow": "Đọc ngay",
+    "details": "Chi tiết",
+    "edit": "Sửa",
+    "delete": "Xóa",
+    "pages": "{{count}} trang",
+    "words": "{{count}} từ",
+    "lastRead": "Đọc lần cuối {{date}}",
+    "notStarted": "Chưa bắt đầu",
+    "statusReady": "Sẵn sàng",
+    "statusProcessing": "Đang xử lý",
+    "statusFailed": "Lỗi"
+  },
+  "empty": {
+    "title": "Thư viện của bạn đang trống",
+    "description": "Tải lên cuốn sách PDF tiếng Anh đầu tiên để chuyển đổi sang trải nghiệm đọc mượt mà trên mọi thiết bị.",
+    "searchEmptyTitle": "Không tìm thấy sách phù hợp",
+    "searchEmptyDesc": "Hãy thử từ khóa hoặc bộ lọc khác.",
+    "cta": "Tải lên sách PDF"
+  },
+  "upload": {
+    "title": "Tải lên sách PDF",
+    "subtitle": "Chuyển đổi file PDF tiếng Anh thành sách đọc tự căn dòng.",
+    "dropzone": "Kéo thả file PDF vào đây, hoặc bấm để chọn file",
+    "maxSize": "Chỉ hỗ trợ PDF · Tối đa {{size}}",
+    "bookTitle": "Tên sách",
+    "author": "Tác giả (không bắt buộc)",
+    "language": "Ngôn ngữ sách",
+    "submit": "Tải lên & Xử lý",
+    "processing": "Đang xử lý PDF…",
+    "success": "Đã tải lên \"{{title}}\" thành công!"
+  },
+  "editModal": {
+    "title": "Chỉnh sửa thông tin sách",
+    "bookTitle": "Tên sách",
+    "author": "Tác giả",
+    "description": "Mô tả"
+  },
+  "deleteModal": {
+    "title": "Xóa sách",
+    "confirmText": "Bạn có chắc muốn xóa \"{{title}}\"? Toàn bộ tiến độ đọc, highlight, ghi chú và bookmark của sách này sẽ bị xóa vĩnh viễn."
+  },
+  "vocabulary": {
+    "title": "Sổ từ vựng",
+    "subtitle": "Các từ và cụm từ bạn đã lưu trong quá trình đọc.",
+    "searchPlaceholder": "Tìm từ vựng, nghĩa hoặc câu ví dụ…",
+    "allBooks": "Tất cả sách",
+    "sortNewest": "Mới nhất",
+    "sortAlphabetical": "A–Z",
+    "emptyTitle": "Chưa có từ vựng nào được lưu",
+    "emptyDesc": "Bôi đen từ hoặc cụm từ tiếng Anh khi đọc sách để tra nghĩa theo ngữ cảnh và lưu tại đây.",
+    "openInBook": "Mở trong sách",
+    "pronounce": "Phát âm",
+    "contextualMeaning": "Nghĩa theo ngữ cảnh",
+    "personalNote": "Ghi chú cá nhân",
+    "editTitle": "Chỉnh sửa từ vựng",
+    "meaningLabel": "Nghĩa tiếng Việt",
+    "noteLabel": "Ghi chú cá nhân",
+    "confirmRemove": "Xóa từ \"{{word}}\" khỏi sổ từ vựng?"
+  },
+  "history": {
+    "title": "Lịch sử đọc",
+    "subtitle": "Các cuốn sách bạn đã mở gần đây và tiến độ đọc.",
+    "emptyTitle": "Chưa có lịch sử đọc",
+    "emptyDesc": "Hãy mở một cuốn sách trong thư viện để bắt đầu theo dõi tiến độ đọc."
+  }
+}
